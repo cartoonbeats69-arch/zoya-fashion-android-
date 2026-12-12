@@ -14,16 +14,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
       - name: Setup Java
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
-      - name: Setup Android
-        uses: android-actions/setup-android@v3
-      - name: Check project files
-        run: |
-          ls -la
-          echo "Workflow is running"
 
-          echo "Android project files are required before APK build."
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools,platforms;android-35,build-tools;35.0.0'
+
+      - name: Check project
+        run: |
+          echo "Android SDK installed"
+          ls -la
