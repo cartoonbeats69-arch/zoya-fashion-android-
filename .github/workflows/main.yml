@@ -21,16 +21,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
           accept-android-sdk-licenses: true
-                - name: Upload APK
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Zoya-Fashion-APK
           path: app/build/outputs/apk/debug/*.apk
-          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
-          
-
+          if-no-files-found: error
